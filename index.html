@@ -1,7 +1,7 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8">
+<html lang="vi"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Vlearn File Converter</title>
+<title>Vlearn Chuyển Đổi Tệp</title>
 <link rel="artifact-thumbnail" href="thumb.jpg">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,700;0,800;1,400&display=swap">
 <style>
@@ -58,6 +58,12 @@ h1{font-weight:800;font-size:40px;line-height:1.12;letter-spacing:-.02em;color:v
 .x{background:none;border:0;width:36px;height:36px;font-size:22px;line-height:1;color:var(--slate);border-radius:8px}
 .x:hover{background:var(--soft);color:var(--heading)}
 .batch{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:12px;font-size:15px}
+.quick{display:grid;gap:8px}
+.quick button{display:grid;gap:2px;text-align:left;background:var(--paper);border:2px solid transparent;border-radius:var(--radius-md);box-shadow:var(--shadow-card);padding:10px 14px 10px 34px;position:relative;min-height:48px}
+.quick button::before{content:"";position:absolute;left:13px;top:50%;width:9px;height:9px;transform:translateY(-50%) rotate(45deg);background:var(--orange)}
+.quick button:hover{border-color:var(--navy)}
+.quick b{font-weight:700;color:var(--heading);line-height:1.3}
+.quick small{font-size:13px;color:var(--ink)}
 .examples{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}
 .examples button{display:flex;align-items:center;gap:10px;background:none;border:0;padding:8px 0;min-height:40px;text-align:left;font-size:15px;color:var(--ink)}
 .examples button:hover,.examples [aria-pressed=true]{color:var(--heading);font-weight:700}
@@ -139,38 +145,40 @@ pre.db{font:12px/1.5 var(--mono);white-space:pre-wrap;overflow-wrap:anywhere}
 
 @media(max-width:1150px){.app{padding:0 24px;gap:0 28px;grid-template-columns:minmax(0,290px) minmax(0,1fr)}h1{font-size:34px}.band{padding:16px 24px 30px}}
 @media(max-width:860px){.app{grid-template-columns:minmax(0,1fr);padding:0 16px}.band{padding:14px 16px 26px}.side{padding-bottom:0}.side h2{margin:22px 0 8px}
-  .examples{display:flex;overflow-x:auto;gap:18px;margin:0 -16px;padding:0 16px}.examples button{flex:none}
+  .quick{grid-template-columns:repeat(2,minmax(0,1fr))}.examples{display:flex;overflow-x:auto;gap:18px;margin:0 -16px;padding:0 16px}.examples button{flex:none}
   .app{display:flex;flex-direction:column;padding-top:40px}main{padding-top:20px!important}.side{display:contents}.pick{align-self:flex-start}.examples{margin-bottom:4px}main{order:1;padding:20px 0 24px}.foot{order:2;margin:0 0 28px}}
 @media(max-width:560px){h1{font-size:30px}.band small{display:none}.cards{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 12px}.cap{grid-template-columns:minmax(0,1fr)}.cap .btn{height:44px}.fam{grid-template-columns:minmax(0,1fr)}.fam h3{padding-top:0}.chip{height:40px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style></head><body>
-<div class="head"><div class="band"><div class="band-in"><span class="brand">Vlearn Education</span><small>File converter</small></div></div><span class="badge"><img src="logo.png" alt="Vlearn Education" width="40" height="40"></span></div>
+<div class="head"><div class="band"><div class="band-in"><span class="brand">Vlearn Education</span><small>Chuyển đổi tệp</small></div></div><span class="badge"><img src="logo.png" alt="Vlearn Education" width="40" height="40"></span></div>
 <div class="app">
   <header class="side">
-    <p class="mark">Universal file converter</p>
-    <h1>Change a file into the format you need.</h1>
-    <p class="lead">See your own file in each format first, then save the one you want.</p>
-    <button type="button" class="pick" id="choose">Choose files</button>
+    <p class="mark">Chuyển đổi tệp</p>
+    <h1>Đổi tệp sang đúng định dạng em cần.</h1>
+    <p class="lead">Xem trước tệp của em ở từng định dạng, rồi lưu bản em muốn.</p>
+    <button type="button" class="pick" id="choose">Chọn tệp</button>
     <input type="file" id="pick" multiple hidden>
-    <p class="or">Or drop them anywhere on this page. <button type="button" class="link" id="show-formats">All file types</button></p>
-    <section id="open" hidden><h2>Open now</h2><div id="files"></div><div class="batch" id="batch" hidden></div></section>
-    <h2>Try an example</h2>
+    <p class="or">Hoặc thả tệp vào bất kỳ chỗ nào trên trang. <button type="button" class="link" id="show-formats">Tất cả loại tệp</button></p>
+    <h2>Việc hay làm</h2>
+    <div class="quick" id="quick"></div>
+    <section id="open" hidden><h2>Đang mở</h2><div id="files"></div><div class="batch" id="batch" hidden></div></section>
+    <h2>Thử với tệp mẫu</h2>
     <div class="examples" id="examples"></div>
-    <div class="foot"><p><b>Nothing is uploaded.</b> The conversion runs in this browser, so your files stay on this device.</p>
-      <p><button type="button" class="link" id="show-about">About</button><button type="button" class="link" id="show-notices">Licences</button></p></div>
+    <div class="foot"><p><b>Không tải tệp lên mạng.</b> Việc chuyển đổi chạy ngay trong trình duyệt, tệp của em chỉ nằm trên máy này.</p>
+      <p><button type="button" class="link" id="show-about">Giới thiệu</button><button type="button" class="link" id="show-notices">Giấy phép</button></p></div>
   </header>
   <main id="main"></main>
 </div>
 <div class="base" aria-hidden="true"></div>
-<dialog id="formats" aria-labelledby="f-h"><div class="dh"><h2 id="f-h">File types</h2><input type="search" id="q" placeholder="heic, Excel, video" aria-label="Find a file type" autocomplete="off"><button type="button" class="x" data-close aria-label="Close">×</button></div><div class="db" id="f-list"></div></dialog>
-<dialog id="about" aria-labelledby="a-h"><div class="dh"><h2 id="a-h">About</h2><button type="button" class="x" data-close aria-label="Close">×</button></div><div class="db">
-  <p><b>Nothing is uploaded.</b> The converters are downloaded into this tab and run here. The page has no server to send your file to.</p>
-  <p><b>Some formats take two steps.</b> When no converter goes straight from one format to another, two are connected through a common format, for example HEIC to PNG to PDF.</p>
-  <p><b>A second converter steps in.</b> If the first one can't read a particular file, the page tries the next one by itself.</p>
-  <p><b>Some results arrive in a zip.</b> This page may hand over only certain file types directly. Anything else, and any result with several files, is saved inside a zip.</p>
+<dialog id="formats" aria-labelledby="f-h"><div class="dh"><h2 id="f-h">Loại tệp</h2><input type="search" id="q" placeholder="heic, Excel, video" aria-label="Tìm loại tệp" autocomplete="off"><button type="button" class="x" data-close aria-label="Đóng">×</button></div><div class="db" id="f-list"></div></dialog>
+<dialog id="about" aria-labelledby="a-h"><div class="dh"><h2 id="a-h">Giới thiệu</h2><button type="button" class="x" data-close aria-label="Đóng">×</button></div><div class="db">
+  <p><b>Không tải tệp lên mạng.</b> Bộ chuyển đổi được tải về thẻ trình duyệt này và chạy tại đây. Trang không có máy chủ nào để nhận tệp của em.</p>
+  <p><b>Có định dạng cần hai bước.</b> Khi không có bộ chuyển thẳng, trang nối hai bộ qua một định dạng trung gian, ví dụ HEIC sang PNG rồi sang PDF.</p>
+  <p><b>Có bộ dự phòng.</b> Nếu bộ đầu tiên không đọc được tệp, trang tự thử bộ tiếp theo.</p>
+  <p><b>Có kết quả nằm trong tệp zip.</b> Kết quả gồm nhiều tệp, hoặc định dạng không lưu trực tiếp được, sẽ được gom vào một tệp zip.</p>
   <p id="credits"></p></div></dialog>
-<dialog id="notices" aria-labelledby="n-h"><div class="dh"><h2 id="n-h">Open-source licences and notices</h2><button type="button" class="btn" id="save-notices">Save notices</button><button type="button" class="btn" id="save-scripts">Save build scripts</button><button type="button" class="x" data-close aria-label="Close">×</button></div><pre class="db" id="n-text" tabindex="0"></pre></dialog>
+<dialog id="notices" aria-labelledby="n-h"><div class="dh"><h2 id="n-h">Giấy phép mã nguồn mở</h2><button type="button" class="btn" id="save-notices">Lưu giấy phép</button><button type="button" class="btn" id="save-scripts">Lưu mã dựng</button><button type="button" class="x" data-close aria-label="Đóng">×</button></div><pre class="db" id="n-text" tabindex="0"></pre></dialog>
 <div class="toast" id="toast" role="status" hidden></div>
-<div class="over" id="over" hidden>Drop it</div>
+<div class="over" id="over" hidden>Thả tệp vào đây</div>
 <script type="module" src="ui.js"></script>
 </body></html>
