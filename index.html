@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Vlearn File Converter</title>
+<link rel="artifact-thumbnail" href="thumb.jpg">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,700;0,800;1,400&display=swap">
+<style>
+/* Vlearn Education design system: navy foundation, orange accent, one V motif, Be Vietnam Pro. */
+:root{color-scheme:light;
+  --navy:#0b3162;--orange:#f78a2d;--heading:#0b3162;--ink:#424242;--slate:#637490;--mist:#c8d0dc;
+  --paper:#fff;--soft:#f3f5f8;--canvas:#e9edf3;--on-navy:#fff;--on-navy-muted:#b9c7da;
+  --success:#1e7a4c;--error:#b3261e;--bad:var(--error);
+  --radius-md:10px;--radius-lg:14px;--shadow-card:0 1px 2px rgba(11,49,98,.08),0 6px 20px rgba(11,49,98,.10);
+  --text:"Be Vietnam Pro",Arial,sans-serif;--mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace;
+  --stripe:repeating-linear-gradient(-45deg,var(--orange) 0 4px,transparent 4px 10px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;
+  --heading:#dfe8f5;--ink:#cfd6e0;--slate:#9fb0c8;--mist:#3a4b63;--paper:#15253b;--soft:#1c2f48;--canvas:#0c1828;
+  --success:#5cc08b;--error:#ff9a90;--shadow-card:0 1px 2px #0006,0 6px 20px #0005}}
+:root[data-theme=dark]{color-scheme:dark;
+  --heading:#dfe8f5;--ink:#cfd6e0;--slate:#9fb0c8;--mist:#3a4b63;--paper:#15253b;--soft:#1c2f48;--canvas:#0c1828;
+  --success:#5cc08b;--error:#ff9a90;--shadow-card:0 1px 2px #0006,0 6px 20px #0005}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--canvas);color:var(--ink);font:400 16px/1.55 var(--text);-webkit-font-smoothing:antialiased}
+h1,h2,h3,p,ul{margin:0}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer}
+button:disabled{cursor:default;opacity:.5}
+:focus-visible{outline:3px solid var(--orange);outline-offset:2px;border-radius:6px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+
+/* V band */
+.band{background:var(--navy);color:var(--on-navy);clip-path:polygon(0 0,100% 0,100% 78%,50% 100%,0 78%);padding:18px 32px 34px}
+.head{position:relative}
+.badge{position:absolute;left:50%;bottom:-32px;translate:-50% 0;width:64px;height:64px;border-radius:50%;background:#fff;border:3px solid var(--navy);overflow:hidden;display:grid;place-items:center;box-shadow:var(--shadow-card);z-index:1}
+.badge img{width:40px;height:40px;display:block}
+.band-in{max-width:1720px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.brand{font:800 12px/1 var(--text);letter-spacing:.16em;text-transform:uppercase}
+.band small{font:700 12px/1 var(--text);letter-spacing:.16em;text-transform:uppercase;color:var(--on-navy-muted)}
+
+.app{display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:0 40px;padding:0 32px;max-width:1720px;margin:auto}
+.side{padding:44px 0 32px}main{padding-top:44px!important}
+.mark{font:800 12px/1 var(--text);letter-spacing:.16em;text-transform:uppercase;color:var(--slate)}
+h1{font-weight:800;font-size:40px;line-height:1.12;letter-spacing:-.02em;color:var(--heading);margin-top:14px}
+.lead{margin-top:14px;font-size:17px;line-height:26px}
+.pick{background:var(--navy);color:#fff;border:0;border-radius:var(--radius-md);font-weight:700;padding:0 24px;height:48px;margin-top:24px}
+.pick:hover{background:#13447f}
+.or{font-size:15px;margin-top:12px}
+.link{background:none;border:0;padding:0;color:var(--heading);font-weight:700;text-decoration:underline;text-decoration-color:var(--orange);text-decoration-thickness:2px;text-underline-offset:4px;font-size:inherit}
+.side h2,.lbl{display:flex;align-items:center;gap:8px;font:800 12px/1 var(--text);letter-spacing:.16em;text-transform:uppercase;color:var(--slate);margin:32px 0 12px}
+.side h2::before,.top h2::before{content:"";width:12px;height:8px;flex:none;background:var(--orange);clip-path:polygon(0 0,50% 70%,100% 0,100% 30%,50% 100%,0 30%)}
+.file{display:grid;grid-template-columns:minmax(0,1fr) 36px;align-items:center;background:var(--paper);border:2px solid transparent;border-radius:var(--radius-md);box-shadow:var(--shadow-card);padding:4px 6px 4px 4px;margin:0 0 8px}
+.file:has([aria-pressed=true]):not(:only-child){border-color:var(--navy)}
+.file>button:first-child{display:grid;grid-template-columns:44px minmax(0,1fr);gap:12px;align-items:center;background:none;border:0;text-align:left;padding:6px 8px}
+.tile{width:44px;height:44px;border-radius:8px;background:var(--navy);color:#fff;display:grid;place-items:center;font:800 11px/1 var(--text);text-transform:uppercase;overflow:hidden}
+.file b{display:block;font-weight:700;color:var(--heading);line-height:1.25;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.file small{color:var(--slate);font-size:13px}
+.x{background:none;border:0;width:36px;height:36px;font-size:22px;line-height:1;color:var(--slate);border-radius:8px}
+.x:hover{background:var(--soft);color:var(--heading)}
+.batch{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:12px;font-size:15px}
+.examples{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}
+.examples button{display:flex;align-items:center;gap:10px;background:none;border:0;padding:8px 0;min-height:40px;text-align:left;font-size:15px;color:var(--ink)}
+.examples button:hover,.examples [aria-pressed=true]{color:var(--heading);font-weight:700}
+.examples i{width:9px;height:9px;transform:rotate(45deg);background:var(--mist);flex:none}
+.examples button:hover i,.examples [aria-pressed=true] i{background:var(--orange)}
+.foot{margin-top:28px;padding:16px;font-size:14px;line-height:1.5;background:var(--soft);border-radius:var(--radius-md);position:relative;overflow:hidden}
+.foot::before{content:"";position:absolute;inset:0 0 auto;height:4px;background:var(--orange)}
+.foot b{color:var(--heading);font-weight:800}
+.foot p+p{margin-top:10px;display:flex;gap:16px}
+
+main{padding:20px 0 60px}
+.top{display:flex;align-items:center;gap:12px;min-height:28px;margin-bottom:18px}
+.top h2{display:flex;align-items:center;gap:10px;font-size:20px;font-weight:800;color:var(--heading);letter-spacing:-.01em;margin-right:auto}
+#save-all{height:36px;margin:-4px 0}
+.btn{background:transparent;border:2px solid var(--navy);color:var(--heading);border-radius:var(--radius-md);font-weight:700;font-size:15px;height:40px;padding:0 14px;white-space:nowrap}
+:root[data-theme=dark] .btn{border-color:var(--heading)}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .btn{border-color:var(--heading)}}
+.btn:hover:not(:disabled){background:var(--navy);color:#fff;border-color:var(--navy)}
+
+/* Format cards: navy V band with the format name, the person's file below, orange stripe at the base */
+.cards{position:relative;display:grid;grid-template-columns:repeat(auto-fill,minmax(212px,1fr));gap:32px 20px}
+.poster{position:relative;container-type:inline-size;aspect-ratio:254/311;border-radius:var(--radius-lg);background:var(--soft);box-shadow:var(--shadow-card);overflow:hidden}
+.poster::before{content:"";position:absolute;inset:0 0 auto;height:40cqw;background:var(--navy);clip-path:polygon(0 0,100% 0,100% 78%,50% 100%,0 78%)}
+.poster::after{content:"";position:absolute;inset:auto 0 0;height:10px;background:var(--orange);z-index:2}
+.word{position:absolute;left:0;right:0;top:6cqw;text-align:center;color:#fff;font:800 calc(26cqw*var(--k,1))/1 var(--text);font-stretch:normal!important;letter-spacing:.02em;text-transform:uppercase;height:24cqw;line-height:24cqw;white-space:nowrap}
+.paper{position:absolute;left:12%;right:12%;top:47%;bottom:-12cqw;background:#fff;color:#15161a;border-radius:6px 6px 0 0;box-shadow:0 4px 18px rgba(11,49,98,.18);overflow:hidden;transition:translate .35s cubic-bezier(.2,.8,.2,1),box-shadow .35s}
+@media(hover:hover){.poster:hover .paper{translate:0 -6cqw;box-shadow:0 10px 28px rgba(11,49,98,.26)}}
+.poster:has(.zoom:focus-visible) .paper{translate:0 -6cqw}
+.paper img,.paper video{display:block;width:100%}
+.paper,.full{color-scheme:light}
+.paper.pic{bottom:auto;max-height:50%;border-radius:6px;background:repeating-conic-gradient(#e9edf3 0 25%,#fff 0 50%) 0 0/12px 12px}
+.paper pre{margin:0;padding:10px 11px;font:6.6px/1.6 var(--mono);white-space:pre-wrap;overflow-wrap:anywhere}
+.paper iframe{border:0;width:560px;height:900px;transform-origin:0 0;background:#fff;pointer-events:none}
+.paper audio{width:calc(100% - 12px);margin:12px 6px}
+.say{padding:14px 13px;font-size:13px;line-height:1.4;color:#424242;overflow-wrap:anywhere}
+.say b{display:block;color:#0b3162;font-weight:800}
+.run{height:6px;background:#c8d0dc;margin-top:10px;border-radius:3px;overflow:hidden}
+.run i{display:block;height:100%;width:calc(var(--p,.08)*100%);background:#0b3162;transition:width .25s}
+.zoom{position:absolute;inset:0;width:100%;background:none;border:0;border-radius:var(--radius-lg);z-index:3}
+.zoom:focus-visible{outline-offset:-5px}
+.cap{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:start;margin-top:12px}
+.cap b{display:block;font-weight:700;color:var(--heading);line-height:1.3;text-wrap:balance}
+.cap small{display:block;color:var(--ink);font-size:13px;margin-top:2px}
+
+.more{margin-top:48px}
+.more .top{flex-wrap:wrap}
+input[type=search],input[type=text],input[type=number],select{background:var(--paper);border:2px solid var(--mist);border-radius:var(--radius-md);height:40px;padding:0 12px;max-width:100%;color:var(--ink)}
+input:focus{border-color:var(--navy);outline:0}
+.fam{display:grid;grid-template-columns:150px minmax(0,1fr);gap:8px 16px;padding:14px 0;border-top:1px solid var(--mist)}
+.fam h3{font:800 12px/1 var(--text);letter-spacing:.16em;text-transform:uppercase;color:var(--slate);padding-top:11px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{background:transparent;color:var(--heading);border:2px solid var(--mist);border-radius:999px;font:800 13px/1 var(--text);letter-spacing:.04em;text-transform:uppercase;padding:0 12px;height:34px;display:inline-grid;place-items:center}
+button.chip:hover{border-color:var(--navy)}
+.chip[aria-pressed=true]{background:var(--navy);border-color:var(--navy);color:#fff}
+.empty{max-width:56ch;display:grid;gap:12px;justify-items:start}
+
+dialog{border:0;border-radius:var(--radius-lg);padding:0;background:var(--paper);color:var(--ink);width:min(960px,calc(100vw - 24px));max-height:calc(100dvh - 32px);overflow:hidden;box-shadow:var(--shadow-card)}
+dialog[open]{display:flex;flex-direction:column}
+dialog::backdrop{background:rgba(6,22,44,.6)}
+.dh{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:14px 14px 14px 24px;border-bottom:1px solid var(--mist)}
+.dh h2{font-size:20px;font-weight:800;color:var(--heading);margin-right:auto;overflow-wrap:anywhere}
+.db{overflow:auto;padding:20px 24px 24px;margin:0}
+.db>p+p,.db>h3{margin-top:14px}
+.db>p{max-width:68ch}
+.db b{color:var(--heading)}
+pre.db{font:12px/1.5 var(--mono);white-space:pre-wrap;overflow-wrap:anywhere}
+.full{background:#fff;color:#15161a;border-radius:var(--radius-md);overflow:auto;max-height:52vh;border:1px solid var(--mist)}
+.full img,.full video{display:block;max-width:100%;margin:auto}
+.full pre{margin:0;padding:18px;font:13px/1.55 var(--mono);white-space:pre-wrap;overflow-wrap:anywhere}
+.full iframe{border:0;width:100%;height:50vh;display:block}
+.opts{display:flex;flex-wrap:wrap;gap:14px 18px;align-items:end;margin-top:18px}
+.opts label{display:grid;gap:6px;font:800 12px/1 var(--text);letter-spacing:.12em;text-transform:uppercase;color:var(--slate)}
+.opts label.tick{display:flex;align-items:center;height:40px;text-transform:none;letter-spacing:0;font:400 15px var(--text);color:var(--ink)}
+.notes{padding-left:18px;margin-top:16px;font-size:14px}
+.toast{position:fixed;left:50%;bottom:28px;transform:translateX(-50%);background:var(--navy);color:#fff;padding:12px 18px;border-radius:var(--radius-md);z-index:9;max-width:90vw;box-shadow:var(--shadow-card)}
+.over{position:fixed;inset:0;z-index:8;background:rgba(11,49,98,.94);color:#fff;display:grid;place-items:center;font:800 clamp(40px,10vw,140px)/1 var(--text);text-transform:uppercase;letter-spacing:.04em;pointer-events:none}
+.over::after{content:"";position:absolute;inset:auto 0 0;height:10px;background:var(--orange)}
+.base{height:10px;background:var(--stripe);opacity:.9}
+
+@media(max-width:1150px){.app{padding:0 24px;gap:0 28px;grid-template-columns:minmax(0,290px) minmax(0,1fr)}h1{font-size:34px}.band{padding:16px 24px 30px}}
+@media(max-width:860px){.app{grid-template-columns:minmax(0,1fr);padding:0 16px}.band{padding:14px 16px 26px}.side{padding-bottom:0}.side h2{margin:22px 0 8px}
+  .examples{display:flex;overflow-x:auto;gap:18px;margin:0 -16px;padding:0 16px}.examples button{flex:none}
+  .app{display:flex;flex-direction:column;padding-top:40px}main{padding-top:20px!important}.side{display:contents}.pick{align-self:flex-start}.examples{margin-bottom:4px}main{order:1;padding:20px 0 24px}.foot{order:2;margin:0 0 28px}}
+@media(max-width:560px){h1{font-size:30px}.band small{display:none}.cards{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 12px}.cap{grid-template-columns:minmax(0,1fr)}.cap .btn{height:44px}.fam{grid-template-columns:minmax(0,1fr)}.fam h3{padding-top:0}.chip{height:40px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head><body>
+<div class="head"><div class="band"><div class="band-in"><span class="brand">Vlearn Education</span><small>File converter</small></div></div><span class="badge"><img src="logo.png" alt="Vlearn Education" width="40" height="40"></span></div>
+<div class="app">
+  <header class="side">
+    <p class="mark">Universal file converter</p>
+    <h1>Change a file into the format you need.</h1>
+    <p class="lead">See your own file in each format first, then save the one you want.</p>
+    <button type="button" class="pick" id="choose">Choose files</button>
+    <input type="file" id="pick" multiple hidden>
+    <p class="or">Or drop them anywhere on this page. <button type="button" class="link" id="show-formats">All file types</button></p>
+    <section id="open" hidden><h2>Open now</h2><div id="files"></div><div class="batch" id="batch" hidden></div></section>
+    <h2>Try an example</h2>
+    <div class="examples" id="examples"></div>
+    <div class="foot"><p><b>Nothing is uploaded.</b> The conversion runs in this browser, so your files stay on this device.</p>
+      <p><button type="button" class="link" id="show-about">About</button><button type="button" class="link" id="show-notices">Licences</button></p></div>
+  </header>
+  <main id="main"></main>
+</div>
+<div class="base" aria-hidden="true"></div>
+<dialog id="formats" aria-labelledby="f-h"><div class="dh"><h2 id="f-h">File types</h2><input type="search" id="q" placeholder="heic, Excel, video" aria-label="Find a file type" autocomplete="off"><button type="button" class="x" data-close aria-label="Close">×</button></div><div class="db" id="f-list"></div></dialog>
+<dialog id="about" aria-labelledby="a-h"><div class="dh"><h2 id="a-h">About</h2><button type="button" class="x" data-close aria-label="Close">×</button></div><div class="db">
+  <p><b>Nothing is uploaded.</b> The converters are downloaded into this tab and run here. The page has no server to send your file to.</p>
+  <p><b>Some formats take two steps.</b> When no converter goes straight from one format to another, two are connected through a common format, for example HEIC to PNG to PDF.</p>
+  <p><b>A second converter steps in.</b> If the first one can't read a particular file, the page tries the next one by itself.</p>
+  <p><b>Some results arrive in a zip.</b> This page may hand over only certain file types directly. Anything else, and any result with several files, is saved inside a zip.</p>
+  <p id="credits"></p></div></dialog>
+<dialog id="notices" aria-labelledby="n-h"><div class="dh"><h2 id="n-h">Open-source licences and notices</h2><button type="button" class="btn" id="save-notices">Save notices</button><button type="button" class="btn" id="save-scripts">Save build scripts</button><button type="button" class="x" data-close aria-label="Close">×</button></div><pre class="db" id="n-text" tabindex="0"></pre></dialog>
+<div class="toast" id="toast" role="status" hidden></div>
+<div class="over" id="over" hidden>Drop it</div>
+<script type="module" src="ui.js"></script>
+</body></html>
