@@ -163,8 +163,8 @@ pre.db{font:12px/1.5 var(--mono);white-space:pre-wrap;overflow-wrap:anywhere}
 <div class="app">
   <header class="side">
     <p class="mark">Chuyển đổi tệp</p>
-    <h1>Đổi tệp sang đúng định dạng em cần.</h1>
-    <p class="lead">Xem trước tệp của em ở từng định dạng, rồi lưu bản em muốn.</p>
+    <h1>Đổi tệp sang đúng định dạng bạn cần.</h1>
+    <p class="lead">Xem trước tệp ở từng định dạng, rồi lưu bản phù hợp nhất.</p>
     <button type="button" class="pick" id="choose">Chọn tệp</button>
     <input type="file" id="pick" multiple hidden>
     <p class="or">Hoặc thả tệp vào bất kỳ chỗ nào trên trang. <button type="button" class="link" id="show-formats">Tất cả loại tệp</button></p>
@@ -173,7 +173,7 @@ pre.db{font:12px/1.5 var(--mono);white-space:pre-wrap;overflow-wrap:anywhere}
     <section id="open" hidden><h2>Đang mở</h2><div id="files"></div><div class="batch" id="batch" hidden></div></section>
     <h2>Thử với tệp mẫu</h2>
     <div class="examples" id="examples"></div>
-    <div class="foot"><p><b>Không tải tệp lên mạng.</b> Việc chuyển đổi chạy ngay trong trình duyệt, tệp của em chỉ nằm trên máy này.</p>
+    <div class="foot"><p><b>Không tải tệp lên mạng.</b> Việc chuyển đổi chạy ngay trong trình duyệt, tệp chỉ nằm trên máy này.</p>
       <p><button type="button" class="link" id="show-about">Giới thiệu</button><button type="button" class="link" id="show-notices">Giấy phép</button></p></div>
   </header>
   <main id="main"></main>
@@ -181,7 +181,7 @@ pre.db{font:12px/1.5 var(--mono);white-space:pre-wrap;overflow-wrap:anywhere}
 <div class="base" aria-hidden="true"></div>
 <dialog id="formats" aria-labelledby="f-h"><div class="dh"><h2 id="f-h">Loại tệp</h2><input type="search" id="q" placeholder="heic, Excel, video" aria-label="Tìm loại tệp" autocomplete="off"><button type="button" class="x" data-close aria-label="Đóng">×</button></div><div class="db" id="f-list"></div></dialog>
 <dialog id="about" aria-labelledby="a-h"><div class="dh"><h2 id="a-h">Giới thiệu</h2><button type="button" class="x" data-close aria-label="Đóng">×</button></div><div class="db">
-  <p><b>Không tải tệp lên mạng.</b> Bộ chuyển đổi được tải về thẻ trình duyệt này và chạy tại đây. Trang không có máy chủ nào để nhận tệp của em.</p>
+  <p><b>Không tải tệp lên mạng.</b> Bộ chuyển đổi được tải về thẻ trình duyệt này và chạy tại đây. Trang không có máy chủ nào để nhận tệp.</p>
   <p><b>Có định dạng cần hai bước.</b> Khi không có bộ chuyển thẳng, trang nối hai bộ qua một định dạng trung gian, ví dụ HEIC sang PNG rồi sang PDF.</p>
   <p><b>Có bộ dự phòng.</b> Nếu bộ đầu tiên không đọc được tệp, trang tự thử bộ tiếp theo.</p>
   <p><b>Có kết quả nằm trong tệp zip.</b> Kết quả gồm nhiều tệp, hoặc định dạng không lưu trực tiếp được, sẽ được gom vào một tệp zip.</p>
